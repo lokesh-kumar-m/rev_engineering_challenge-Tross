@@ -1,0 +1,35 @@
+_# Render Blueprint. In Render: New -> Blueprint -> pick this repo._
+_# Secrets (sync: false) are NOT stored here; set them in the dashboard._
+services:
+- type: web
+name: linkedin-profile-service
+runtime: node
+plan: free
+buildCommand: npm install && npm run build
+startCommand: npm start
+envVars:
+_# NODE_ENV=prod, not "production": npm drops devDependencies (incl._
+_# typescript) when NODE_ENV is exactly "production", which breaks the build._
+- key: NODE_ENV
+value: prod
+_# Render injects PORT automatically; the app reads process.env.PORT._
+ 
+_# --- Session (secret): set these in the dashboard, never in the repo ---_
+- key: LINKEDIN_COOKIE
+sync: false
+- key: LINKEDIN_CSRF_TOKEN
+sync: false
+ 
+_# --- LinkedIn endpoints (not secret; assertLinkedInConfig requires them) ---_
+- key: LINKEDIN_PROFILE_URL
+value: https://www.linkedin.com/in
+- key: LINKEDIN_SDUI_BASE_URL
+value: https://www.linkedin.com/flagship-web
+- key: LINKEDIN_SDUI_APP_VERSION
+value: 0.2.7003
+- key: LINKEDIN_SDUI_PAGINATION_URL
+value: https://www.linkedin.com/flagship-web/rsc-action/actions/pagination
+ 
+_# Set to your frontend origin in the dashboard if you need CORS._
+- key: CORS_ORIGIN
+value: "*"
